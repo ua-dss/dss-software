@@ -3,7 +3,7 @@
 {
 	"name": "PHP Environment",
 	"dockerComposeFile": "docker-compose.yml",
-	"service": "php_8.3.6",
+	"service": "php_8.5.13",
 	"workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
 
 	// Features to add to the dev container. More info: https://containers.dev/features.

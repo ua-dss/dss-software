@@ -1,6 +1,6 @@
 
 services: 
-  php_8.3.6:
+  php_8.5.13:
     build:
       context: .
       dockerfile: Dockerfile
@@ -18,7 +18,7 @@ services:
 
 
   db:
-    image: mysql:8.0
+    image: mysql:26.10.0
 #    restart: always
     ports:
       - 3306:3306
@@ -34,7 +34,7 @@ services:
     
     
   adminer:
-    image: adminer
+    image: adminer:6.3.0
 #    restart: always
     ports:
       - 8080:8080

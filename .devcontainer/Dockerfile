@@ -8,18 +8,20 @@ RUN apt-get update  -y \
     && apt-get install -y --no-install-recommends ca-certificates apt-transport-https software-properties-common curl
     
 
-RUN apt-get update -y \
-    && apt-get install -y --no-install-recommends php8.3 php8.3-bcmath php8.3-mbstring \
-    && apt-get install -y --no-install-recommends php8.3-xml php8.3-mysql php8.3-curl \
+RUN add-apt-repository -y ppa:ondrej/php \
+    && apt-get update -y \
+    && apt-get install -y --no-install-recommends php8.5 php8.5-bcmath php8.5-mbstring \
+    && apt-get install -y --no-install-recommends php8.5-xml php8.5-mysql php8.5-curl \
+    && php -r 'exit(PHP_VERSION === "8.5.13" ? 0 : 1);' \
     && apt-get clean -y \
     && rm -rf /var/lib/apt/lists/*
 
 
-RUN update-alternatives --set php /usr/bin/php8.3
+RUN update-alternatives --set php /usr/bin/php8.5
 
 
 # composer
-RUN curl https://getcomposer.org/download/2.9.3/composer.phar --output /tmp/composer \
+RUN curl https://getcomposer.org/download/2.11.2/composer.phar --output /tmp/composer \
     && mv /tmp/composer /usr/local/bin/composer \
     && chmod +x /usr/local/bin/composer
 
